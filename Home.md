@@ -17,6 +17,7 @@ End-to-end Banking, Financial Services, and Insurance (BFSI) **UPI Real-Time Fra
 | **[[Technical Walkthrough|Technical-Walkthrough]]** | Engineering Peers | Tabular code walkthrough across Module 1 (zero-leakage velocity), Module 2 (`R001`–`R006` + LightGBM/TreeSHAP), and Module 3 (LangGraph, 6 read-only tools, `L1–L5` guardrails, `V1–V6` verifier). |
 | **[[Unstructured Intel & Jev|Paradigm-Shift-Jev-Unstructured]]** | Code Reviewers | 10-point code review of the unstructured OSINT + TypeSafe Jev (`Noul` × 5 + `Score` 0–4 + `Choice`) implementation, sequence diagram, and test/eval verification. |
 | **[[Architecture & Approach|Architecture-and-Approach]]** | Architects & DevOps | 12 agentic design patterns, contract-first rules, and Local MVP vs. Azure production deployment mapping. |
+| **[[Glossary & Key Terms|Glossary]]** | Everyone | Plain-English definitions of `M1–M3`, `APPROVE` / `REVIEW` / `BLOCK`, alert-budget thresholds (`0.1014` / `0.8596`), `Jev` (`Noul`, `Choice`, `Score`), `L1–L5`, `V1–V6`, and banking/ML terms. |
 
 ---
 
