@@ -24,6 +24,14 @@ Plain-language guide to every module, threshold, AI primitive, guardrail, and ba
 | **Alert Budget (`0.1014` & `0.8596`)** | `REVIEW_PERCENTILE = 99.0` (top 1%) and `BLOCK_PERCENTILE = 99.9` (top 0.1%) | **In real enterprises:** set jointly by a Fraud Risk & Compliance committee (Ops capacity vs. fraud loss vs. false blocks). **In our code:** [`train.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/train.py#L29-L31) picks the cutoff automatically from validation percentiles (`0.1014` / `0.8596` in [`model_meta.json`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/artifacts/model_meta.json)) so ops teams get a predictable ~1% review queue. |
 | **`MIN_LIFT = 2.0` (`validated`)** | Model quality gate | LightGBM must beat random guessing (`AUC-PR >= 2.0 × base_rate`) to earn `"validated"` status; a `below_baseline` model can route to `REVIEW` but can **never** `BLOCK`. |
 
+### Illustrative Example: How `0.1014` Was Calculated
+
+- **Validation rows:** [`train.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/train.py#L68-L92) holds out the newest 20% of data (`n_valid = 64,277` transactions in [`model_meta.json`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/artifacts/model_meta.json)).
+- **Score & sort:** LightGBM predicts a fraud score (`0.0` to `1.0`) for all `64,277` rows and sorts them lowest to highest.
+- **Pick the 99th percentile (`REVIEW_PERCENTILE = 99.0`):** `np.percentile(p, 99.0)` reads the score at position `0.99 × (64,277 - 1) ≈ 63,633`, leaving only the **top 1% (~643 transactions)** at or above it.
+- **Exact cutoff value:** That 99th-percentile score is **`0.10144076989644923`** (`0.1014`) — catching `55.6%` of all fraud (`recall_at_review`) at `21.8%` precision (`precision_at_review`).
+- **Mini 100-row picture:** Sort 100 payments from `0.001` to `0.95` → `99` sit below `0.1014` (`APPROVE`), and the **1 riskiest** (`>= 0.1014`) goes to `REVIEW`.
+
 ---
 
 ## 3. TypeSafe Jev & Unstructured Intelligence
