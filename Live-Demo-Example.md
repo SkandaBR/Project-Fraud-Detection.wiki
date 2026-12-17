@@ -9,13 +9,18 @@ This walkthrough captures an actual end-to-end run on the live **[UPI Fraud Anal
 > **Zero Retraining, Fast Checkout, Calibrated Reasoning:**  
 > LightGBM never touches the 5 unstructured text feeds (Telegram, news, CDR, e-commerce, spend shifts), keeping real-time payment scoring fast and leakage-free. Once a transaction is flagged (`REVIEW` or `BLOCK`), **TypeSafe Jev** (`Noul`, `Score`, `Choice` in [`src/copilot/jev.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/jev.py)) handles calibrated cross-channel semantic reasoning on demand—without ever touching or retraining the tabular ML model.
 
+![Live Case Vector Recap](images/live_demo_case_summary.svg)
+
+> *Tip: Click any screenshot below (or its **Open full-size image to zoom** link) to open it in a full browser tab and zoom in.*
+
 ---
 
 ## Screen 1 — Real-Time Structured Screening (`M1* + M2*`)
 
 A simulated **`₹45,000` `P2P`** transfer via **`Web`** at **`21:00` (`9 PM`)** (`HDFC → SBI`) is submitted for customer **`U004334`**:
 
-![Screen 1: Real-Time Screening M1 and M2](images/live_demo_screen1_screening.jpg)
+[![Screen 1: Real-Time Screening M1 and M2](images/live_demo_screen1_screening.jpg)](https://raw.githubusercontent.com/wiki/SkandaBR/Project-Fraud-Detection/images/live_demo_screen1_screening.jpg)  
+<sub>[🔍 Open full-size Screen 1 image to zoom](https://raw.githubusercontent.com/wiki/SkandaBR/Project-Fraud-Detection/images/live_demo_screen1_screening.jpg)</sub>
 
 | Signal | Observed Value | What It Means |
 | :--- | :--- | :--- |
@@ -29,7 +34,8 @@ A simulated **`₹45,000` `P2P`** transfer via **`Web`** at **`21:00` (`9 PM`)**
 
 Because `CASE-TXN9997502384` landed inside Jev's ambit, the workbench exposes the **5 cross-channel unstructured feeds** (here tested with **`Suspicious Escalation (Mule Handler + Gift Cards)`**) and lets the analyst save & trigger **Copilot + Jev**:
 
-![Screen 2: Unstructured Context and Real-Life Event Input](images/live_demo_screen2_unstructured.jpg)
+[![Screen 2: Unstructured Context and Real-Life Event Input](images/live_demo_screen2_unstructured.jpg)](https://raw.githubusercontent.com/wiki/SkandaBR/Project-Fraud-Detection/images/live_demo_screen2_unstructured.jpg)  
+<sub>[🔍 Open full-size Screen 2 image to zoom](https://raw.githubusercontent.com/wiki/SkandaBR/Project-Fraud-Detection/images/live_demo_screen2_unstructured.jpg)</sub>
 
 - **1. Social Media Nexus:** Follows 3 public Telegram channels (`FastP2P Commission Hub`, `UPI Rent Desk`) and shares Instagram/X connections with suspended mule handler `@vikram_fx9`.
 - **2. Adverse Media / News:** Nov 2024 local cyber-cell bulletin naming an associated syndicate recruiter in a fake task-commission / mule-account rental investigation.
@@ -43,7 +49,8 @@ Because `CASE-TXN9997502384` landed inside Jev's ambit, the workbench exposes th
 
 Clicking **`Save Real-Life Event & Run Copilot + Jev`** runs the bounded LangGraph workflow (`mode=template`, `verifier passed`, `tool calls 6`):
 
-![Screen 3: TypeSafe Jev Assessment and Grounded Outcome](images/live_demo_screen3_jev_outcome.jpg)
+[![Screen 3: TypeSafe Jev Assessment and Grounded Outcome](images/live_demo_screen3_jev_outcome.jpg)](https://raw.githubusercontent.com/wiki/SkandaBR/Project-Fraud-Detection/images/live_demo_screen3_jev_outcome.jpg)  
+<sub>[🔍 Open full-size Screen 3 image to zoom](https://raw.githubusercontent.com/wiki/SkandaBR/Project-Fraud-Detection/images/live_demo_screen3_jev_outcome.jpg)</sub>
 
 ### Top Panel — How Jev Connected the Dots (`Noul` + `Score` + `Choice`)
 - **Per-Feed Risk Probabilities (`Noul`):** `Social Nexus: 98%`, `Adverse Media: 92%`, `Call Registry: 95%`, `E-Commerce: 98%`, `Spend Shift: 97%`.

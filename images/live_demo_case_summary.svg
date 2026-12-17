@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" width="100%" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ld-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="972" height="242" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="32" font-size="15.5" font-weight="700" fill="#0f172a">Live Case Recap: CASE-TXN9997502384 (VPA:U004334 — ₹45,000 Web @ 9 PM)</text>
+
+  <!-- Box 1: Screen 1 -->
+  <rect x="24" y="50" width="286" height="174" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="38" y="74" font-size="13" font-weight="700" fill="#881337">Screen 1: M1 + M2 Gate</text>
+  <line x1="38" y1="83" x2="296" y2="83" stroke="#fda4af" stroke-width="1"/>
+  <text x="38" y="105" font-size="11.5" fill="#9f1239">• Decision: BLOCK (RULE)</text>
+  <text x="38" y="125" font-size="11.5" fill="#9f1239">• Velocity: 1h=0, 24h=0, Z=19.78</text>
+  <text x="38" y="145" font-size="11.5" fill="#9f1239">• Rules: R002, R005, R006</text>
+  <text x="38" y="165" font-size="11.5" fill="#9f1239">• ML Score: 0.01413 (validated)</text>
+  <text x="38" y="185" font-size="11" fill="#881337">• SHAP: Web (+2.04), Other (+1.59)</text>
+  <text x="38" y="206" font-size="10.5" font-weight="600" fill="#be123c">Zero unstructured data touched here</text>
+
+  <!-- Box 2: Screen 2 -->
+  <rect x="346" y="50" width="286" height="174" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="360" y="74" font-size="13" font-weight="700" fill="#4c1d95">Screen 2: 5 Unstructured Feeds</text>
+  <line x1="360" y1="83" x2="618" y2="83" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="360" y="105" font-size="11.5" fill="#3b0764">• Social: Telegram + @vikram_fx9</text>
+  <text x="360" y="125" font-size="11.5" fill="#3b0764">• News: Nov 2024 cyber-cell alert</text>
+  <text x="360" y="145" font-size="11.5" fill="#3b0764">• CDR: 6 VoIP calls (CDR-H77)</text>
+  <text x="360" y="165" font-size="11.5" fill="#3b0764">• E-Com: ₹18.5k vouchers + SIMs</text>
+  <text x="360" y="185" font-size="11.5" fill="#3b0764">• Spend: 11.4x unbacked jump</text>
+  <text x="360" y="206" font-size="10.5" font-weight="600" fill="#6d28d9">Pulled via L2/L4 get_unstructured_intel</text>
+
+  <!-- Box 3: Screen 3 -->
+  <rect x="668" y="50" width="288" height="174" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="682" y="74" font-size="13" font-weight="700" fill="#1e1b4b">Screen 3: Jev Calibrated Output</text>
+  <line x1="682" y1="83" x2="942" y2="83" stroke="#a5b4fc" stroke-width="1"/>
+  <text x="682" y="105" font-size="11.5" fill="#312e81">• Noul Probs: 92% – 98% all 5 feeds</text>
+  <text x="682" y="125" font-size="11.5" fill="#312e81">• Nexus Severity: 4.00 / 4.0</text>
+  <text x="682" y="145" font-size="11.5" fill="#312e81">• Primary Driver: call_registry (56%)</text>
+  <text x="682" y="165" font-size="11.5" fill="#312e81">• Action: CONFIRM_BLOCK (83% conf)</text>
+  <text x="682" y="185" font-size="11.5" fill="#312e81">• SAR Need: Yes (p=0.98)</text>
+  <text x="682" y="206" font-size="10.5" font-weight="600" fill="#4338ca">Verifier passed · SOPs cited · L5 ready</text>
+
+  <line x1="310" y1="137" x2="342" y2="137" stroke="#475569" stroke-width="1.8" marker-end="url(#ld-arrow)"/>
+  <line x1="632" y1="137" x2="664" y2="137" stroke="#475569" stroke-width="1.8" marker-end="url(#ld-arrow)"/>
+</svg>
