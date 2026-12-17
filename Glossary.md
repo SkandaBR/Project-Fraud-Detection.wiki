@@ -35,7 +35,22 @@ Plain-language guide to every module, threshold, AI primitive, guardrail, and ba
 
 ---
 
-## 3. TypeSafe Jev & Unstructured Intelligence
+## 3. Policy Rules (`R001`–`R006`)
+
+Deterministic rules in [`rules_engine.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/rules_engine.py) checked **before** the LightGBM model.
+
+| Rule ID | Severity | Exact Condition | Concise Example |
+| :--- | :--- | :--- | :--- |
+| **`R001_LIMIT_BREACH`** | `BLOCK` | `amount_inr > 100,000` | Trying to send `₹1,50,000` in one UPI payment (crosses the ₹1L per-txn cap). |
+| **`R002_EXTREME_OUTLIER`** | `BLOCK` | `amount_inr >= 20,000` **and** `amt_zscore_entity >= 8` | A user who normally spends `₹500` suddenly tries `₹45,000` (`Z = 19.78`). |
+| **`R003_VELOCITY_BURST`** | `REVIEW` | `txn_count_1h >= 3` | Already made 3 payments in the last hour and starts a 4th rapid transfer. |
+| **`R004_NIGHT_HIGH_VALUE`** | `REVIEW` | `amount_inr >= 20,000` **and** `hour_of_day <= 4` | Sending `₹28,000` at `03:00 AM` (between midnight and `04:59 AM`). |
+| **`R005_AMOUNT_ANOMALY`** | `REVIEW` | `amount_inr >= 10,000` **and** `amt_zscore_entity >= 4` | A user whose average is `₹1,000` suddenly sends `₹12,000` (`4+` std-devs). |
+| **`R006_HIGH_VALUE_WEB`** | `REVIEW` | `amount_inr >= 25,000` **and** `device_type == "Web"` | Sending `₹45,000` from a browser instead of a mobile UPI app. |
+
+---
+
+## 4. TypeSafe Jev & Unstructured Intelligence
 
 | Term | Meaning | Plain-English Role |
 | :--- | :--- | :--- |
@@ -48,7 +63,7 @@ Plain-language guide to every module, threshold, AI primitive, guardrail, and ba
 
 ---
 
-## 4. Guardrails (`L1–L5`) & Verifier (`V1–V6`)
+## 5. Guardrails (`L1–L5`) & Verifier (`V1–V6`)
 
 | Code | Name | What It Enforces |
 | :--- | :--- | :--- |
@@ -61,7 +76,7 @@ Plain-language guide to every module, threshold, AI primitive, guardrail, and ba
 
 ---
 
-## 5. Banking & ML Terms
+## 6. Banking & ML Terms
 
 | Term | Meaning |
 | :--- | :--- |
