@@ -11,6 +11,7 @@ End-to-end Banking, Financial Services, and Insurance (BFSI) **UPI Real-Time Fra
 
 | Page | Audience | What You Will Find |
 | :--- | :--- | :--- |
+| **[[Live Demo Example|Live-Demo-Example]]** | All Audiences | Real annotated screenshots (`₹45,000` Web debit → 5 unstructured feeds → Jev `4.00/4` severity & `CONFIRM_BLOCK` + `98%` SAR need). |
 | **[[Business Overview|Business-Overview]]** | Business, Risk & Compliance | Complete 10-block mobile-friendly vertical workflow, why 5 unstructured feeds matter, and how Jev filters false-positive traps (e.g., family weddings & unrelated namesakes). |
 | **[[Customer Journey Flow|Customer-Journey-Flow]]** | Product, Ops & Managers | Main Thread (what the UPI customer experiences) + Supporting Connectors behind the scenes, Manager-review JEV callout bubble, and the 3-tier Architect's decision order. |
 | **[[Technical Walkthrough|Technical-Walkthrough]]** | Engineering Peers | Tabular code walkthrough across Module 1 (zero-leakage velocity), Module 2 (`R001`–`R006` + LightGBM/TreeSHAP), and Module 3 (LangGraph, 6 read-only tools, `L1–L5` guardrails, `V1–V6` verifier). |

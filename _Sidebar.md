@@ -1,6 +1,7 @@
 ### UPI Fraud Detection Wiki
 
 * **[[Home]]**
+* **[[Live Demo Example|Live-Demo-Example]]**
 * **[[Business Overview|Business-Overview]]**
 * **[[Customer Journey Flow|Customer-Journey-Flow]]**
 * **[[Technical Walkthrough|Technical-Walkthrough]]**
