@@ -50,7 +50,7 @@ Deterministic rules in [`rules_engine.py`](https://github.com/SkandaBR/Project-F
 
 > **\* How `amt_zscore_entity` is calculated ([`velocity_store.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/ingestion/velocity_store.py#L31-L67)):**  
 > - **Formula:** `(current_amount - prior_mean) / prior_std`, using **only** strictly earlier transactions (`ts < current_ts`) for that customer/entity (`0.0` if `prior_count < 5` or `std <= 1e-9`).  
-> - **Illustrative example:** If a user's past (`>= 5`) payments average `₹500` with std-dev `₹2,250`, a sudden `₹45,000` payment gives `(45,000 - 500) / 2,250 ≈ 19.78` → trips both `R005` (`>= 4`) and `R002` (`>= 8`).
+> - **Live example (`U004334`):** Across `34` prior payments (`₹45`–`₹9,260`), `mean = ₹1,194.35` and `std = ₹2,214.18`; a `₹45,000` transfer gives `(45,000 - 1,194.35) / 2,214.18 = 19.7841` → trips both `R005` (`>= 4`) and `R002` (`>= 8`) (also shown live in the sidebar's **Chosen Sender Baseline**).
 
 ---
 
