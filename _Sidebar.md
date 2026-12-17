@@ -1,0 +1,13 @@
+### UPI Fraud Detection Wiki
+
+* **[[Home]]**
+* **[[Business Overview|Business-Overview]]**
+* **[[Customer Journey Flow|Customer-Journey-Flow]]**
+* **[[Technical Walkthrough|Technical-Walkthrough]]**
+* **[[Unstructured Intel & Jev|Paradigm-Shift-Jev-Unstructured]]**
+* **[[Architecture & Approach|Architecture-and-Approach]]**
+
+---
+
+* [Live Streamlit Demo](https://project-fraud-detection-playfully-serious.streamlit.app/)
+* [GitHub Repository (`using-jev`)](https://github.com/SkandaBR/Project-Fraud-Detection/tree/using-jev)

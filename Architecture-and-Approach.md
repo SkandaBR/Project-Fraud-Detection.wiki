@@ -1,0 +1,16 @@
+# Architecture & Design Principles
+
+This project follows the **Contract-First**, **Zero Target Leakage**, and **Lowest Rung That Works** architecture defined in the repository root:
+
+- [`approach.md`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/approach.md) — Core 3-module split, hard architectural guardrails, zero-leakage rule, and serverless Azure design.
+- [`architecture.md`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/architecture.md) — Mapping of all 12 agentic design patterns (`Structured Outputs`, `Workflow vs Agent`, `Typed Tools`, `Retry & Fallback`, `Loops`, `Memory`, `Guardrails`, `Checkpointing`, `Tracing & Evals`, `Latency & Cost`).
+- [`README.md`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/README.md) — Local setup (`uv`), synthetic dataset generation, blind out-of-time evaluation, and Azure deployment notes.
+
+## Module & Deployment Mapping
+
+| Layer | Local MVP | Azure Production | Source |
+| :--- | :--- | :--- | :--- |
+| **M1 Velocity Store** | SQLite (`data/velocity.db`) | Azure Cosmos DB (Free Tier) | [`src/ingestion/`](https://github.com/SkandaBR/Project-Fraud-Detection/tree/using-jev/src/ingestion) |
+| **M2 Rules + LightGBM** | In-process Python | Azure Functions v2 (`POST /api/score`) | [`src/scoring/`](https://github.com/SkandaBR/Project-Fraud-Detection/tree/using-jev/src/scoring) |
+| **M3 Copilot + Jev + SOPs** | Local BM25 + `SqliteSaver` + TypeSafe Jev | Azure AI Search (Free) + Foundry + Cosmos Checkpointer | [`src/copilot/`](https://github.com/SkandaBR/Project-Fraud-Detection/tree/using-jev/src/copilot) |
+| **Analyst Workbench** | Streamlit Community Cloud / Local | Azure Container Apps / App Service | [`src/ui/app.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/ui/app.py) |
