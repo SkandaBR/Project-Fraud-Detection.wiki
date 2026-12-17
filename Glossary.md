@@ -31,6 +31,7 @@ Plain-language guide to every module, threshold, AI primitive, guardrail, and ba
 - **Pick the 99th percentile (`REVIEW_PERCENTILE = 99.0`):** `np.percentile(p, 99.0)` reads the score at position `0.99 × (64,277 - 1) ≈ 63,633`, leaving only the **top 1% (~643 transactions)** at or above it.
 - **Exact cutoff value:** That 99th-percentile score is **`0.10144076989644923`** (`0.1014`) — catching `55.6%` of all fraud (`recall_at_review`) at `21.8%` precision (`precision_at_review`).
 - **Mini 100-row picture:** Sort 100 payments from `0.001` to `0.95` → `99` sit below `0.1014` (`APPROVE`), and the **1 riskiest** (`>= 0.1014`) goes to `REVIEW`.
+- **Important caveat (not all fraud is in the top 1%):** Here `base_rate` is `0.39%` (`~252` frauds in `64,277`), and the top `1%` (`~643` flagged) catches `55.6%` (`~140` frauds)—meaning `44.4%` (`~112` frauds) sit *below* `0.1014`! A `1%` alert budget is a **workload trade-off**, not an assumption that fraud is always under `1%`; if fraud spikes above `1%`, banks must lower the percentile or rely on hard rules (`R001`–`R006`).
 
 ---
 
