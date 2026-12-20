@@ -23,4 +23,4 @@ End-to-end Banking, Financial Services, and Insurance (BFSI) **UPI Real-Time Fra
 
 ## Quick System Snapshot
 
-![End-to-End Paradigm Shift Flow](images/paradigm_shift_flow.svg)
+![Functional UPI Fraud Detection and Jev Workflow](images/quick_snapshot_functional.svg)

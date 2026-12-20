@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="100%" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="farrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1112" height="392" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="33" font-size="16.5" font-weight="700" fill="#0f172a">How UPI Fraud Detection + Jev Works (Functional View)</text>
+
+  <!-- Col 1: Inputs -->
+  <rect x="24" y="54" width="186" height="66" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="117" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">UPI Payment</text>
+  <text x="117" y="100" text-anchor="middle" font-size="11" fill="#1e40af">Amount, device, bank &amp; time</text>
+
+  <rect x="24" y="152" width="186" height="220" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="117" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">5 Outside Customer Clues</text>
+  <line x1="38" y1="188" x2="196" y2="188" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="36" y="212" font-size="11.5" fill="#3b0764">1. Social Media Connections</text>
+  <text x="36" y="240" font-size="11.5" fill="#3b0764">2. News Mentions</text>
+  <text x="36" y="268" font-size="11.5" fill="#3b0764">3. Phone Call Logs</text>
+  <text x="36" y="296" font-size="11.5" fill="#3b0764">4. Online Shopping Orders</text>
+  <text x="36" y="324" font-size="11.5" fill="#3b0764">5. Sudden Spending Changes</text>
+  <text x="36" y="356" font-size="10.5" font-style="italic" fill="#6d28d9">+ Verified life-event stories</text>
+
+  <!-- Col 2: Memory & Clue Pull -->
+  <rect x="252" y="54" width="186" height="66" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+  <text x="345" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Past Activity Memory</text>
+  <text x="345" y="100" text-anchor="middle" font-size="11" fill="#334155">1h/24h pace &amp; normal spend</text>
+
+  <rect x="252" y="216" width="186" height="96" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="345" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">Privacy-Safe Clue Check</text>
+  <text x="345" y="266" text-anchor="middle" font-size="11" fill="#115e59">Pulled ONLY if flagged</text>
+  <text x="345" y="286" text-anchor="middle" font-size="11" fill="#115e59">Hides private info (PII)</text>
+  <text x="345" y="304" text-anchor="middle" font-size="10.5" fill="#0f766e">Stops trick/bypass prompts</text>
+
+  <!-- Col 3: Screening -->
+  <rect x="480" y="48" width="192" height="78" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="576" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Instant Screening</text>
+  <text x="576" y="94" text-anchor="middle" font-size="11" fill="#92400e">6 Bank Rules + AI Risk Score</text>
+  <text x="576" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">Approve / Review / Block</text>
+
+  <!-- Col 3 Bottom: Jev -->
+  <rect x="480" y="204" width="192" height="122" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.9"/>
+  <text x="576" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">Jev AI Clue Connector</text>
+  <line x1="494" y1="240" x2="658" y2="240" stroke="#a5b4fc" stroke-width="1"/>
+  <text x="494" y="262" font-size="11" fill="#312e81">• Scores each clue (0–100%)</text>
+  <text x="494" y="282" font-size="11" fill="#312e81">• Gives 0–4 danger score</text>
+  <text x="494" y="302" font-size="11" fill="#312e81">• Spots fraud type &amp; SAR need</text>
+  <text x="494" y="319" font-size="10.5" font-style="italic" fill="#4338ca">Filters weddings/wrong news</text>
+
+  <!-- Col 4: Approve & Fact Check -->
+  <rect x="714" y="54" width="186" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="807" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Instant Approval</text>
+  <text x="807" y="99" text-anchor="middle" font-size="11" fill="#166534">Fast checkout (skips Jev)</text>
+
+  <rect x="714" y="218" width="186" height="94" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="807" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Rulebook &amp; Fact Check</text>
+  <text x="807" y="266" text-anchor="middle" font-size="11" fill="#92400e">Matches bank SOP policies</text>
+  <text x="807" y="285" text-anchor="middle" font-size="11" fill="#92400e">Writes summary &amp; draft SAR</text>
+  <text x="807" y="302" text-anchor="middle" font-size="10.5" fill="#b45309">Hard Blocks stay protected</text>
+
+  <!-- Col 5: Human Sign-off -->
+  <rect x="938" y="218" width="158" height="94" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="1017" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">Human Analyst</text>
+  <text x="1017" y="266" text-anchor="middle" font-size="11" fill="#9f1239">Reviews clues + Jev</text>
+  <text x="1017" y="285" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">Approves SAR or</text>
+  <text x="1017" y="302" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">Releases Payment</text>
+
+  <!-- Arrows -->
+  <line x1="210" y1="87" x2="248" y2="87" stroke="#475569" stroke-width="1.8" marker-end="url(#farrow)"/>
+  <line x1="438" y1="87" x2="476" y2="87" stroke="#475569" stroke-width="1.8" marker-end="url(#farrow)"/>
+  <line x1="672" y1="85" x2="710" y2="85" stroke="#16a34a" stroke-width="1.8" marker-end="url(#farrow)"/>
+  <text x="691" y="77" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">Safe</text>
+
+  <!-- Flagged down to Clue Check -->
+  <path d="M 576 126 L 576 158 L 345 158 L 345 212" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#farrow)"/>
+  <text x="462" y="151" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">Flagged (Review / Block)</text>
+
+  <!-- Clue flow -->
+  <line x1="210" y1="264" x2="248" y2="264" stroke="#475569" stroke-width="1.8" marker-end="url(#farrow)"/>
+  <line x1="438" y1="264" x2="476" y2="264" stroke="#475569" stroke-width="1.8" marker-end="url(#farrow)"/>
+  <line x1="672" y1="264" x2="710" y2="264" stroke="#475569" stroke-width="1.8" marker-end="url(#farrow)"/>
+  <line x1="900" y1="264" x2="934" y2="264" stroke="#475569" stroke-width="1.8" marker-end="url(#farrow)"/>
+</svg>
