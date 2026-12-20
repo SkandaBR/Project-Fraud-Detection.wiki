@@ -6,6 +6,14 @@ This project follows the **Contract-First**, **Zero Target Leakage**, and **Lowe
 - [`architecture.md`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/architecture.md) — Mapping of all 12 agentic design patterns (`Structured Outputs`, `Workflow vs Agent`, `Typed Tools`, `Retry & Fallback`, `Loops`, `Memory`, `Guardrails`, `Checkpointing`, `Tracing & Evals`, `Latency & Cost`).
 - [`README.md`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/README.md) — Local setup (`uv`), synthetic dataset generation, blind out-of-time evaluation, and Azure deployment notes.
 
+## Lightweight Architecture Diagram
+
+![UPI Fraud Detection and TypeSafe Jev Lightweight Architecture](images/architecture_lightweight.svg)
+
+* **Fast Path First (Modules 1 & 2):** Every UPI payment is scored deterministically in sub-second time using past-only history, 6 policy rules, and LightGBM + SHAP—with zero AI cost on safe payments.
+* **Flagged Investigation Only (Module 3):** Only **Review** or **Block** alerts trigger Safety Guardrails, 5 Unstructured Feeds + TypeSafe Jev Evals, the Bounded Copilot Agent, and the RBI/SOP & Fact Verifier.
+* **Human Sign-Off:** The Interactive Analyst Workbench presents grounded evidence and SOP links so a human analyst makes the final call (Confirm Block / File SAR or Release).
+
 ## Module & Deployment Mapping
 
 | Layer | Local MVP | Azure Production | Source |

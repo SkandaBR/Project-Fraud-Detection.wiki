@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 516" width="100%" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="garrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="aarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="4" y="4" width="1112" height="508" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="17" font-weight="700" fill="#0f172a">UPI Fraud Detection &amp; TypeSafe Jev — Lightweight Architecture</text>
+  <text x="24" y="54" font-size="11.5" fill="#475569">Deterministic screening runs first for every payment; AI, Jev &amp; unstructured clues run only on flagged alerts.</text>
+
+  <!-- TIER 1: REAL-TIME FAST PATH -->
+  <rect x="24" y="70" width="1072" height="114" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="38" y="90" font-size="11" font-weight="700" letter-spacing="0.4" fill="#334155">REAL-TIME FAST PATH  (DETERMINISTIC — SUB-SECOND, NO AI)</text>
+
+  <rect x="38" y="102" width="175" height="68" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="125" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">UPI Payment Event</text>
+  <text x="125" y="150" text-anchor="middle" font-size="11" fill="#1e40af">Amount, device, bank, time</text>
+
+  <rect x="248" y="102" width="210" height="68" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+  <text x="353" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Module 1: Velocity Memory</text>
+  <text x="353" y="150" text-anchor="middle" font-size="11" fill="#334155">Past-only pace &amp; spend stats</text>
+
+  <rect x="493" y="102" width="235" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="610" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Module 2: Screening Engine</text>
+  <text x="610" y="150" text-anchor="middle" font-size="11" fill="#92400e">6 Policy Rules + LightGBM + SHAP</text>
+
+  <rect x="763" y="102" width="122" height="68" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="824" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Decision</text>
+  <text x="824" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">Router</text>
+
+  <rect x="928" y="102" width="150" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="1003" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Instant Approval</text>
+  <text x="1003" y="150" text-anchor="middle" font-size="11" fill="#166534">Skips AI &amp; Unstructured</text>
+
+  <!-- Tier 1 Horizontal Arrows -->
+  <line x1="213" y1="136" x2="244" y2="136" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="458" y1="136" x2="489" y2="136" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="728" y1="136" x2="759" y2="136" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="885" y1="136" x2="924" y2="136" stroke="#16a34a" stroke-width="1.8" marker-end="url(#garrow)"/>
+  <text x="905" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Safe</text>
+
+  <!-- Routing Arrow from Tier 1 to Tier 2 -->
+  <path d="M 824 170 L 824 198 L 135 198 L 135 246" fill="none" stroke="#d97706" stroke-width="1.9" marker-end="url(#aarrow)"/>
+  <rect x="415" y="188" width="166" height="20" rx="4" fill="#f8fafc"/>
+  <text x="498" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Flagged (Review / Block)</text>
+
+  <!-- TIER 2: MODULE 3 INVESTIGATION & JEV -->
+  <rect x="24" y="216" width="1072" height="168" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="38" y="236" font-size="11" font-weight="700" letter-spacing="0.4" fill="#3730a3">MODULE 3: INVESTIGATION, UNSTRUCTURED JEV &amp; GUARDRAILS  (FLAGGED CASES ONLY)</text>
+
+  <rect x="38" y="250" width="195" height="118" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="135" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">Safety Guardrails</text>
+  <line x1="52" y1="285" x2="219" y2="285" stroke="#99f6e4" stroke-width="1"/>
+  <text x="50" y="306" font-size="11" fill="#115e59">• Prompt-injection shield</text>
+  <text x="50" y="326" font-size="11" fill="#115e59">• PII privacy masking</text>
+  <text x="50" y="346" font-size="11" fill="#115e59">• Hard-Block lock protection</text>
+
+  <rect x="268" y="250" width="260" height="118" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="398" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">Unstructured Intel + TypeSafe Jev</text>
+  <line x1="282" y1="285" x2="514" y2="285" stroke="#d8b4fe" stroke-width="1"/>
+  <text x="280" y="306" font-size="11" fill="#3b0764">• 5 Feeds: Social, News, Calls,</text>
+  <text x="288" y="323" font-size="11" fill="#3b0764">Shopping Orders, Spend Shifts</text>
+  <text x="280" y="346" font-size="11" font-weight="600" fill="#4c1d95">• Jev Evals: Noul, Score (0–4), Choice</text>
+
+  <rect x="563" y="250" width="255" height="118" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="690" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">Bounded Copilot Agent</text>
+  <line x1="577" y1="285" x2="804" y2="285" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="575" y="306" font-size="11" fill="#312e81">• Plan → Investigate → Draft Brief</text>
+  <text x="575" y="326" font-size="11" fill="#312e81">• Read-only evidence tools</text>
+  <text x="575" y="346" font-size="11" fill="#312e81">• Checkpointing &amp; live tracing</text>
+
+  <rect x="853" y="250" width="225" height="118" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="965" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">RBI / SOP &amp; Fact Verifier</text>
+  <line x1="867" y1="285" x2="1064" y2="285" stroke="#fde68a" stroke-width="1"/>
+  <text x="865" y="306" font-size="11" fill="#92400e">• Bank &amp; RBI SOP lookup</text>
+  <text x="865" y="326" font-size="11" fill="#92400e">• Checks every evidence link</text>
+  <text x="865" y="346" font-size="11" fill="#92400e">• Blocks unsupported claims</text>
+
+  <!-- Tier 2 Horizontal Arrows -->
+  <line x1="233" y1="309" x2="264" y2="309" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="528" y1="309" x2="559" y2="309" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="818" y1="309" x2="849" y2="309" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Routing Arrow from Tier 2 to Tier 3 -->
+  <path d="M 965 368 L 965 398 L 288 398 L 288 416" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- TIER 3: HUMAN-IN-THE-LOOP WORKBENCH -->
+  <rect x="24" y="418" width="1072" height="80" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.4"/>
+
+  <rect x="38" y="427" width="500" height="62" rx="8" fill="#ffffff" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="288" y="451" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">Interactive Analyst Workbench</text>
+  <text x="288" y="471" text-anchor="middle" font-size="11" fill="#9f1239">M1 stats, M2 rules &amp; SHAP reasons, 5 clues, Jev Evals &amp; SOP citations</text>
+
+  <rect x="588" y="427" width="490" height="62" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="833" y="451" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">Human-in-the-Loop Final Decision</text>
+  <text x="833" y="471" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">Analyst reviews brief → Confirms Block / Files SAR or Releases Payment</text>
+
+  <line x1="538" y1="458" x2="584" y2="458" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>
