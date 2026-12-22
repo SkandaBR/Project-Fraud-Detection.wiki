@@ -4,7 +4,7 @@ Super-short, plain-English cheat sheet for every term in the app.
 
 ## Modules (`M1`, `M2`, `M3`)
 - **`M1` (Memory):** Tracks past payments (`1h`, `24h`, `prior txns`, `24h spend`, `Z-score`) using **only earlier payments** (zero future peeking). [`velocity_store.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/ingestion/velocity_store.py)
-- **`M2` (Bouncer):** Runs 6 hard rules + LightGBM ML model (`19` structured inputs) to say `APPROVE`, `REVIEW`, or `BLOCK`. [`scorer.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/scorer.py)
+- **`M2` (Bouncer):** Runs 7 hard rules + LightGBM ML model (`19` structured inputs) to say `APPROVE`, `REVIEW`, or `BLOCK`. [`scorer.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/scorer.py)
 - **`M3` (Detective + UI):** Wakes up **only** for `REVIEW` or `BLOCK` cases, calls **Jev**, checks the bank rulebook, and drafts a report for a human. [`agent.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/agent.py)
 
 ## Decisions & Cutoffs
@@ -13,20 +13,21 @@ Super-short, plain-English cheat sheet for every term in the app.
 - **`BLOCK`:** Stopped right away (`BLOCK` rule hit, or `validated` ML score `>= 0.8596` = top `0.1%`).
 - **`MIN_LIFT = 2.0` (`validated`):** Model must beat random guessing by at least `2x` before it is allowed to `BLOCK` on its own.
 
-## The 6 Bank Rules ([`rules_engine.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/rules_engine.py))
+## The 7 Bank Rules ([`rules_engine.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/rules_engine.py))
 - **`R001_LIMIT_BREACH` (`BLOCK`):** Payment `> ₹1,00,000`.
 - **`R002_EXTREME_OUTLIER` (`BLOCK`):** `>= ₹20,000` and `Z-score >= 8`.
 - **`R003_VELOCITY_BURST` (`REVIEW`):** `>= 3` payments in the last hour.
 - **`R004_NIGHT_HIGH_VALUE` (`REVIEW`):** `>= ₹20,000` between `00:00` and `04:59 AM`.
 - **`R005_AMOUNT_ANOMALY` (`REVIEW`):** `>= ₹10,000` and `Z-score >= 4`.
 - **`R006_HIGH_VALUE_WEB` (`REVIEW`):** `>= ₹25,000` from a `Web` browser.
+- **`R007_LIVE_PRESSURE` (`REVIEW`):** Active screen sharing, new remote-access app, or `>= ₹5,000` on an ongoing call.
 
 ## Z-Score Formula (`amt_zscore_entity`)
 - **`Z-score = (This Payment - Past Avg) / Past Spread`** (computed strictly from earlier payments; `0.0` if `< 5` priors).
 - *Note:* `M1` is the whole 5-stat memory box; `Z-score` is just one stat inside `M1`.
 
 ## TypeSafe Jev & Clues ([`jev.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/jev.py))
-- **`Jev` / `System One`:** Fast AI that scores unstructured clues (social, news, call logs, shopping, spend shifts) with calibrated odds.
+- **`Jev` / `System One`:** Fast AI that scores consent-first & payment-flow clues (UPI remark/reason, QR vs payee ID, SMS/call pressure, shared chat/complaint, spend shifts) with calibrated odds.
 - **`Noul`:** Gives a `0%–100%` yes/no probability (used for trick-prompt checks `>= 0.75`, SAR need, and each of the 5 clues).
 - **`Choice`:** Picks one label (fraud type, next action, main clue) with probabilities that add up to `100%`.
 - **`Score` (`0–4`):** Overall unstructured danger score (`0` = harmless life event, `4` = multi-clue fraud ring).

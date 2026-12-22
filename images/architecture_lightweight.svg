@@ -30,7 +30,7 @@
 
   <rect x="493" y="102" width="235" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
   <text x="610" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Module 2: Screening Engine</text>
-  <text x="610" y="150" text-anchor="middle" font-size="11" fill="#92400e">6 Policy Rules + LightGBM + SHAP</text>
+  <text x="610" y="150" text-anchor="middle" font-size="11" fill="#92400e">7 Rules (incl. Pressure) + LightGBM</text>
 
   <rect x="763" y="102" width="122" height="68" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
   <text x="824" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Decision</text>
@@ -60,14 +60,14 @@
   <text x="135" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">Safety Guardrails</text>
   <line x1="52" y1="285" x2="219" y2="285" stroke="#99f6e4" stroke-width="1"/>
   <text x="50" y="306" font-size="11" fill="#115e59">• Prompt-injection shield</text>
-  <text x="50" y="326" font-size="11" fill="#115e59">• PII privacy masking</text>
+  <text x="50" y="326" font-size="11" fill="#115e59">• OTP, VPA &amp; PII masking</text>
   <text x="50" y="346" font-size="11" fill="#115e59">• Hard-Block lock protection</text>
 
   <rect x="268" y="250" width="260" height="118" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
-  <text x="398" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">Unstructured Intel + TypeSafe Jev</text>
+  <text x="398" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">Consent &amp; Flow Clues + Jev</text>
   <line x1="282" y1="285" x2="514" y2="285" stroke="#d8b4fe" stroke-width="1"/>
-  <text x="280" y="306" font-size="11" fill="#3b0764">• 5 Feeds: Social, News, Calls,</text>
-  <text x="288" y="323" font-size="11" fill="#3b0764">Shopping Orders, Spend Shifts</text>
+  <text x="280" y="306" font-size="11" fill="#3b0764">• UPI Remark / Reason, QR vs VPA,</text>
+  <text x="288" y="323" font-size="11" fill="#3b0764">SMS/Calls, Shared Chat, Spend Shift</text>
   <text x="280" y="346" font-size="11" font-weight="600" fill="#4c1d95">• Jev Evals: Noul, Score (0–4), Choice</text>
 
   <rect x="563" y="250" width="255" height="118" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/>

@@ -45,14 +45,14 @@
 
   <!-- 4. Unstructured Intelligence Feeds + Privacy Store -->
   <rect x="24" y="398" width="472" height="148" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
-  <text x="260" y="422" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4c1d95">4. Gather 5 Unstructured Intelligence Feeds</text>
-  <text x="260" y="440" text-anchor="middle" font-size="11" fill="#5b21b6">(Private customer data masked &amp; scoped strictly to this case)</text>
+  <text x="260" y="422" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4c1d95">4. Gather 5 Consent-First &amp; Flow Clues</text>
+  <text x="260" y="440" text-anchor="middle" font-size="11" fill="#5b21b6">(OTPs, VPAs &amp; PII masked; scoped strictly to flagged case)</text>
   <line x1="42" y1="448" x2="478" y2="448" stroke="#c4b5fd" stroke-width="1"/>
-  <text x="42" y="468" font-size="11.5" fill="#3b0764">• Social Media Connections (links to mule groups or shell rings)</text>
-  <text x="42" y="486" font-size="11.5" fill="#3b0764">• Adverse News &amp; Alerts (dubious schemes vs. unrelated namesakes)</text>
-  <text x="42" y="504" font-size="11.5" fill="#3b0764">• Customer Call Registry (handler clusters or spoofed bank calls)</text>
-  <text x="42" y="522" font-size="11.5" fill="#3b0764">• Recent E-Commerce Orders (gift cards, bullion, odd pickups)</text>
-  <text x="42" y="538" font-size="11.5" fill="#3b0764">• Unexplained Expenditure Shifts (sudden spend vs. life events)</text>
+  <text x="42" y="468" font-size="11.5" fill="#3b0764">• UPI Remark &amp; Reason (&quot;Why are you paying?&quot; on flagged txns)</text>
+  <text x="42" y="486" font-size="11.5" fill="#3b0764">• QR Poster vs. Payee ID (brand poster vs. personal VPA)</text>
+  <text x="42" y="504" font-size="11.5" fill="#3b0764">• Live Pressure, SMS &amp; Calls (call/share/remote app + fake KYC)</text>
+  <text x="42" y="522" font-size="11.5" fill="#3b0764">• Shared Chat / Complaint (user-shared screenshots or notes)</text>
+  <text x="42" y="538" font-size="11.5" fill="#3b0764">• Sudden Spending Changes (spend spikes vs. verified weddings)</text>
 
   <line x1="260" y1="546" x2="260" y2="568" stroke="#475569" stroke-width="1.8" marker-end="url(#varrow)"/>
 

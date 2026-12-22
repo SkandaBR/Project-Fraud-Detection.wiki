@@ -22,7 +22,7 @@
 
   <rect x="454" y="54" width="202" height="88" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
   <text x="555" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">M2: Instant Screening</text>
-  <text x="555" y="98" text-anchor="middle" font-size="11" fill="#92400e">6 Bank Rules + LightGBM</text>
+  <text x="555" y="98" text-anchor="middle" font-size="11" fill="#92400e">7 Bank Rules + LightGBM</text>
   <text x="555" y="114" text-anchor="middle" font-size="10.5" fill="#92400e">(+ TreeSHAP reasons)</text>
   <text x="555" y="131" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">Approve / Review / Block</text>
 
@@ -31,32 +31,33 @@
   <text x="784" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Instant Approval</text>
   <text x="784" y="156" text-anchor="middle" font-size="11" fill="#166534">Fast checkout (skips Jev)</text>
 
-  <!-- M2: 6 Bank Rules Box -->
-  <rect x="904" y="46" width="232" height="156" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="1020" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">M2: 6 Bank Rules</text>
-  <line x1="918" y1="76" x2="1122" y2="76" stroke="#fde68a" stroke-width="1"/>
-  <text x="916" y="95" font-size="10.5" fill="#92400e">• R001: &gt; ₹1,00,000 (Block)</text>
-  <text x="916" y="113" font-size="10.5" fill="#92400e">• R002: ≥ ₹20k &amp; Z ≥ 8 (Block)</text>
-  <text x="916" y="131" font-size="10.5" fill="#92400e">• R003: 3+ txns in 1h (Review)</text>
-  <text x="916" y="149" font-size="10.5" fill="#92400e">• R004: ≥ ₹20k at 00–04h (Review)</text>
-  <text x="916" y="167" font-size="10.5" fill="#92400e">• R005: ≥ ₹10k &amp; Z ≥ 4 (Review)</text>
-  <text x="916" y="185" font-size="10.5" fill="#92400e">• R006: ≥ ₹25k on Web (Review)</text>
+  <!-- M2: 7 Bank Rules Box -->
+  <rect x="904" y="42" width="232" height="174" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1020" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">M2: 7 Bank Rules</text>
+  <line x1="918" y1="72" x2="1122" y2="72" stroke="#fde68a" stroke-width="1"/>
+  <text x="916" y="90" font-size="10.5" fill="#92400e">• R001: &gt; ₹1,00,000 (Block)</text>
+  <text x="916" y="108" font-size="10.5" fill="#92400e">• R002: ≥ ₹20k &amp; Z ≥ 8 (Block)</text>
+  <text x="916" y="126" font-size="10.5" fill="#92400e">• R003: 3+ txns in 1h (Review)</text>
+  <text x="916" y="144" font-size="10.5" fill="#92400e">• R004: ≥ ₹20k at 00–04h (Review)</text>
+  <text x="916" y="162" font-size="10.5" fill="#92400e">• R005: ≥ ₹10k &amp; Z ≥ 4 (Review)</text>
+  <text x="916" y="180" font-size="10.5" fill="#92400e">• R006: ≥ ₹25k on Web (Review)</text>
+  <text x="916" y="198" font-size="10.5" fill="#92400e">• R007: Live Call / Share (Review)</text>
 
   <!-- Row 2: 5 Clues -> Guardrails Check -> Jev Evals -> RBI Rulebook -> Human Analyst -->
-  <rect x="24" y="168" width="184" height="236" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
-  <text x="116" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">5 Outside Customer Clues</text>
-  <line x1="38" y1="204" x2="194" y2="204" stroke="#c4b5fd" stroke-width="1"/>
-  <text x="36" y="228" font-size="11.5" fill="#3b0764">1. Social Media Connections</text>
-  <text x="36" y="256" font-size="11.5" fill="#3b0764">2. News Mentions</text>
-  <text x="36" y="284" font-size="11.5" fill="#3b0764">3. Phone Call Logs</text>
-  <text x="36" y="312" font-size="11.5" fill="#3b0764">4. Online Shopping Orders</text>
+  <rect x="24" y="168" width="188" height="236" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="118" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">5 Consent &amp; Flow Clues</text>
+  <line x1="38" y1="204" x2="198" y2="204" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="36" y="228" font-size="11.5" fill="#3b0764">1. UPI Remark &amp; Reason</text>
+  <text x="36" y="256" font-size="11.5" fill="#3b0764">2. QR Poster vs. Payee ID</text>
+  <text x="36" y="284" font-size="11.5" fill="#3b0764">3. Live Pressure, SMS &amp; Calls</text>
+  <text x="36" y="312" font-size="11.5" fill="#3b0764">4. Shared Chat / Complaint</text>
   <text x="36" y="340" font-size="11.5" fill="#3b0764">5. Sudden Spending Changes</text>
-  <text x="36" y="376" font-size="10.5" font-style="italic" fill="#6d28d9">+ Verified life-event stories</text>
+  <text x="36" y="376" font-size="10.5" font-style="italic" fill="#6d28d9">+ &quot;Why paying?&quot; on flags only</text>
 
   <rect x="244" y="242" width="184" height="104" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
   <text x="336" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">Guardrails Check</text>
   <text x="336" y="290" text-anchor="middle" font-size="11" fill="#115e59">Pulled ONLY if flagged</text>
-  <text x="336" y="310" text-anchor="middle" font-size="11" fill="#115e59">Hides private info (PII)</text>
+  <text x="336" y="310" text-anchor="middle" font-size="11" fill="#115e59">Masks OTPs, VPAs &amp; PII</text>
   <text x="336" y="329" text-anchor="middle" font-size="10.5" fill="#0f766e">Stops trick/bypass prompts</text>
 
   <rect x="464" y="230" width="202" height="128" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.9"/>

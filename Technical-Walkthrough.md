@@ -70,6 +70,7 @@ Transactions are replayed in timestamp order (`INSERT OR IGNORE` by `transaction
 | `R004_NIGHT_HIGH_VALUE` | `REVIEW` | `amount_inr >= 20,000` and `hour_of_day <= 4` |
 | `R005_AMOUNT_ANOMALY` | `REVIEW` | `amount_inr >= 10,000` and `amt_zscore_entity >= 4` |
 | `R006_HIGH_VALUE_WEB` | `REVIEW` | `amount_inr >= 25,000` and `device_type == "Web"` |
+| `R007_LIVE_PRESSURE` | `REVIEW` | `screen_sharing_active` or `remote_access_app_new` or (`ongoing_call` and `amount_inr >= 5,000`) |
 
 ### LightGBM + Quality Gate ([`train.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/train.py), [`features.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/features.py), [`model_meta.json`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/scoring/artifacts/model_meta.json))
 

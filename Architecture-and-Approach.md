@@ -10,8 +10,8 @@ This project follows the **Contract-First**, **Zero Target Leakage**, and **Lowe
 
 ![UPI Fraud Detection and TypeSafe Jev Lightweight Architecture](images/architecture_lightweight.svg)
 
-* **Fast Path First (Modules 1 & 2):** Every UPI payment is scored deterministically in sub-second time using past-only history, 6 policy rules, and LightGBM + SHAP—with zero AI cost on safe payments.
-* **Flagged Investigation Only (Module 3):** Only **Review** or **Block** alerts trigger Safety Guardrails, 5 Unstructured Feeds + TypeSafe Jev Evals, the Bounded Copilot Agent, and the RBI/SOP & Fact Verifier.
+* **Fast Path First (Modules 1 & 2):** Every UPI payment is scored deterministically in sub-second time using past-only history, 7 policy rules (including live call/screen-share pressure), and LightGBM + SHAP—with zero AI cost on safe payments.
+* **Flagged Investigation Only (Module 3):** Only **Review** or **Block** alerts trigger Safety Guardrails (masking OTPs, VPAs & PII), 5 consent-first & payment-flow clues (`UPI Remark / Reason`, `QR Poster vs. Payee ID`, `Live Pressure / SMS / Calls`, `Shared Chat / Complaint`, `Spend Shifts`) + TypeSafe Jev Evals, the Bounded Copilot Agent, and the RBI/SOP & Fact Verifier.
 * **Human Sign-Off:** The Interactive Analyst Workbench presents grounded evidence and SOP links so a human analyst makes the final call (Confirm Block / File SAR or Release).
 
 ## Module & Deployment Mapping

@@ -18,11 +18,11 @@ Traditional payment monitoring only sees numbers and categories inside a single 
 
 | Intelligence Feed | What It Captures | Business Value |
 | :--- | :--- | :--- |
-| **1. Social Media Connections** | Links to account-rental groups, suspicious handles, or shell networks | Exposes organized mule rings early |
-| **2. Adverse News & Alerts** | Cyber-cell advisories, dubious schemes, or regulatory mentions (filtering out unrelated namesakes) | Flags reputational and regulatory risk |
-| **3. Customer Call Registry** | Pre-payment calls from shared mule handlers, spoofed bank support, or coercion callers | Reveals hidden handler coordination |
-| **4. Recent E-Commerce Orders** | Purchases of gift vouchers, gold bullion, SIM hardware, or out-of-state pickups | Spots laundering and cash-out trails |
-| **5. Unexplained Spend Shifts** | Sudden surges in spending scale or late-night timing vs. normal customer profile | Distinguishes fraud spikes from weddings or bonuses |
+| **1. UPI Remark & Payment Reason** | UPI remarks (`"refund"`, `"customs charge"`, `"job fee"`) plus the `"Why are you paying?"` answer (triggered **only** on flagged alerts) | Catches scripted scam pretexts while letting weddings or hospital bills pass |
+| **2. QR Poster vs. Payee ID** | Text shown on a scanned QR poster (`"Electricity Board"`) compared against the actual underlying UPI handle | Spots impersonated merchant QRs hiding personal accounts |
+| **3. Live Pressure, SMS & Calls** | Active call, screen-sharing, or remote-access app signals plus pre-payment fake KYC/OTP SMS or long unknown calls | Exposes scammers coaching victims live during checkout |
+| **4. Shared Chat / Complaint Upload** | User-consented WhatsApp/Telegram screenshot or complaint note (replacing unrealistic silent social spying; OTPs auto-masked) | Clean legal consent, stronger evidence, and SAR training data |
+| **5. Sudden Spending Changes** | Abrupt jumps in spending scale/timing vs. normal customer profile | Separates fraud spikes from bonuses or seasonal events |
 
 ---
 
