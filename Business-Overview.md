@@ -50,7 +50,7 @@ Instead of flagging keywords blindly, Jev evaluates context across all five sign
 
 | Step | What to Show Stakeholders |
 | :--- | :--- |
-| **Step 1 — Fast Replay** | Select **3 days** of recent transactions (instead of running all 66 days) and generate/refresh the unstructured customer dossiers in seconds |
-| **Step 2 — Inspect Full Context** | Pick a flagged **Review** or **Block** case (or simulate a custom transaction) and open the **5-Feed Unstructured Dossier** |
-| **Step 3 — Watch Jev Connect the Dots** | Test a subtle policy-bypass question in the investigation tab, or use the **Jev Unstructured Nexus Sandbox** to compare a *Mule Syndicate* scenario against a *Wedding + Namesake* false-positive trap |
-| **Step 4 — Human Sign-Off** | Review the grounded summary, bank SOP citations, and draft SAR, then record the final compliance decision |
+| **Step 1 — Pick a Realistic Scenario** | Use **Simulate New Transaction** (sole active flow) to pick a scenario—such as *Electricity Bill Fake QR + Ongoing Call*, *Customs Screen Share*, *Sister's Wedding Caterer*, or *Morning Grocery (`APPROVE`)*—with realistic bank, category, device, network, and live-pressure flags |
+| **Step 2 — Watch Fast Screening (`M1 + M2`)** | Safe payments clear immediately with zero AI delay; `REVIEW` / `BLOCK` alerts unlock Jev's **5 Consent & Flow Clues** |
+| **Step 3 — Compare `AGAINST` vs. `FOR` Fraud Live** | In **Edit: Combined (AGAINST / FOR)** mode (loaded from `knowledgebase/Demo autopopulation texts.md`), keep either the **AGAINST FRAUD** or **FOR FRAUD** side in each box, delete the other + `OR`, and click **Save Story & Run Jev Check** to show Jev flip severity and action |
+| **Step 4 — Human Sign-Off** | Review the grounded summary, bank SOP citations, and draft SAR, then record the final compliance decision (`L5`) |

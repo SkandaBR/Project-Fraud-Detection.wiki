@@ -96,6 +96,7 @@ Only `REVIEW` and `BLOCK` cases trigger the LangGraph `StateGraph` (`input_guard
 | `get_risk_score` | M2 decision, `rule_hits`, `reason_codes` | Model must never re-derive or contradict score |
 | `get_entity_history` | Up to 20 prior txns for same entity | Strictly before current txn timestamp |
 | `search_sops` | Searches `##` chunks in [`docs/sops/`](docs/sops/) | Local BM25 or Azure AI Search; returns `chunk_id` |
+| `get_unstructured_intel` | Retrieves 5 consent-first & payment-flow clues | Case-scoped (`CASE_CONTEXT`), checks L1 injection & masks PII/OTP |
 
 ### Role of TypeSafe Jev ([`jev.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/jev.py))
 
@@ -105,6 +106,7 @@ Jev is an optional System One integration (`uv sync --extra jev`). Every entry p
 | :--- | :--- | :--- | :--- |
 | `check_injection()` | `input_guard` ([`guardrails.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/guardrails.py)) | `Noul` probability (`>= 0.75` threshold) | Semantic L1 prompt-injection detection on analyst questions after regex check |
 | `classify_case()` | `report` ([`agent.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/agent.py)) | `Choice` + `Noul` on PII-masked `RunEvidence` | Outputs `typology`, `recommended_action`, `confidence`, and `needs_sar_prob` as an advisory prior for the LLM or directly into [`template.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/template.py) |
+| `analyze_unstructured_nexus()` | `report` ([`agent.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/agent.py)) | 5 `Noul`s + `Score (0–4)` + `Choice` | Evaluates UPI remark/reason, QR vs payee ID, live pressure/SMS/calls, shared chat/complaint, and spend shifts |
 
 ### Guardrail Locks & Verifier Checks
 
@@ -113,7 +115,7 @@ Jev is an optional System One integration (`uv sync --extra jev`). Every entry p
 | **L1** | Prompt-injection regex + Jev `Noul` | [`guardrails.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/guardrails.py) (`check_l1_text`) |
 | **L2** | Read-only tools locked to `CASE_CONTEXT` txn | [`tools.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/tools.py) (`_scoped`) |
 | **L3** | `10` investigations/min per analyst; `8` tool calls/run; `2` verifier loops | [`guardrails.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/guardrails.py), [`agent.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/agent.py) |
-| **L4** | `BLOCK` cannot become `RELEASE`; PII masked (`VPA`, email, phone, PAN, card/account) | [`guardrails.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/guardrails.py) (`enforce_output`, `mask_obj`) |
+| **L4** | `BLOCK` cannot become `RELEASE`; PII masked (`VPA`, email, phone, PAN, `OTP`, card/account) | [`guardrails.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/guardrails.py) (`enforce_output`, `mask_obj`) |
 | **L5** | Human-only SAR approval with idempotency key | [`case_store.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/case_store.py) (`approve_sar`) |
 
 **Deterministic Verifier ([`verifier.py`](https://github.com/SkandaBR/Project-Fraud-Detection/blob/using-jev/src/copilot/verifier.py)):** Checks `V1` cited tools ran, `V2` SOP `chunk_id`s were retrieved, `V3` numbers >= 100 exist in tool output (no hallucinated amounts), `V4` `get_risk_score` ran, `V5` `BLOCK` != `RELEASE`, and `V6` SAR amount == txn amount. After `MAX_VERIFIER_LOOPS` (`2`), it falls back to a grounded template report and sets `ESCALATE`.
